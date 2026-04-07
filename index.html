@@ -1,1180 +1,1420 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Aprenda a fazer o pudim perfeito no copo e venda todos os dias. Curso completo com método exclusivo, +15 sabores e módulo de vendas."/>
-  <title>Pudim Nu Copo — Aprenda, Venda, Lucre</title>
-
-  <!-- Fontes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-
-  <style>
-    /* =============================================
-       TOKENS & RESET
-       ============================================= */
-    :root {
-      --caramel:     #C8732A;
-      --caramel-lt:  #E8943A;
-      --caramel-dk:  #9A5518;
-      --gold:        #E8B84B;
-      --gold-lt:     #F5D070;
-      --bg:          #0F0905;
-      --bg-2:        #1A1008;
-      --bg-card:     #211408;
-      --cream:       #F5EDD5;
-      --cream-muted: #C4A882;
-      --text-soft:   #9A8070;
-      --white:       #FFFFFF;
-      --success:     #4CAF50;
-      --border:      rgba(200,115,42,0.18);
-      --border-soft: rgba(200,115,42,0.09);
-      --max:         1140px;
-      --ease:        cubic-bezier(0.4,0,0.2,1);
-    }
-
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; font-size:16px; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--cream);
-      overflow-x: hidden;
-      padding-bottom: 80px; /* espaço para sticky bar */
-    }
-
-    /* =============================================
-       TIPOGRAFIA HELPERS
-       ============================================= */
-    .display {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      line-height: 1.05;
-    }
-    .label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--caramel);
-    }
-    .accent { color: var(--gold); }
-    .caramel { color: var(--caramel); }
-
-    /* =============================================
-       NAV
-       ============================================= */
-    #nav {
-      position: fixed; top:0; left:0; right:0; z-index:200;
-      padding: 0 5%;
-      height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(15,9,5,0.88);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-soft);
-      transition: box-shadow 0.3s var(--ease);
-    }
-    #nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.5); }
-    .nav-brand {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: 1.15rem; color: var(--cream); text-decoration: none;
-    }
-    .nav-brand span { color: var(--caramel); }
-    .nav-cta {
-      display: none;
-      padding: 10px 22px; border-radius: 8px;
-      background: var(--caramel); color: var(--white);
-      font-weight: 600; font-size: 0.85rem;
-      text-decoration: none; transition: background 0.25s, transform 0.2s;
-    }
-    .nav-cta:hover { background: var(--caramel-lt); transform: translateY(-1px); }
-    @media(min-width:640px){ .nav-cta{ display:inline-block; } }
-
-    /* =============================================
-       HERO
-       ============================================= */
-    #hero {
-      min-height: 100svh;
-      padding: 100px 5% 64px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; gap: 0;
-      position: relative; overflow: hidden;
-    }
-
-    /* Fundo texturizado com blob de luz */
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 90% 60% at 50% 20%, rgba(200,115,42,0.14) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 50% at 80% 80%, rgba(232,184,75,0.07) 0%, transparent 55%);
-      pointer-events: none;
-    }
-
-    /* Grain overlay */
-    #hero::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; opacity: 0.4;
-    }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 16px; border-radius: 100px;
-      border: 1px solid var(--border);
-      background: rgba(200,115,42,0.1);
-      margin-bottom: 28px; position: relative; z-index:1;
-    }
-    .hero-badge .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--success);
-      animation: blink 2s ease-in-out infinite;
-    }
-    .hero-badge span { font-size: 0.78rem; font-weight: 600; color: var(--caramel-lt); }
-
-    .hero-title {
-      font-size: clamp(2.6rem, 8vw, 5.2rem);
-      max-width: 860px; margin-bottom: 24px;
-      position: relative; z-index:1;
-    }
-    .hero-title .line2 { color: var(--gold); display: block; }
-
-    .hero-sub {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      font-weight: 400; line-height: 1.75;
-      color: var(--cream-muted); max-width: 580px;
-      margin-bottom: 40px; position: relative; z-index:1;
-    }
-
-    .hero-actions {
-      display: flex; flex-direction: column; gap: 12px;
-      align-items: center; position: relative; z-index:1;
-      margin-bottom: 64px;
-    }
-    @media(min-width:480px){ .hero-actions{ flex-direction:row; } }
-
-    /* Pudim ilustração SVG */
-    .hero-visual {
-      position: relative; z-index:1;
-      width: 100%; max-width: 380px;
-    }
-    .pudim-cup {
-      width: 100%;
-      animation: float 5s ease-in-out infinite;
-      filter: drop-shadow(0 24px 48px rgba(200,115,42,0.3));
-    }
-    .hero-stats {
-      display: flex; gap: 32px;
-      margin-top: 40px; flex-wrap: wrap;
-      justify-content: center; position: relative; z-index:1;
-    }
-    .hero-stat { text-align: center; }
-    .hero-stat .big {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: 2rem; color: var(--gold); display: block;
-    }
-    .hero-stat .small { font-size: 0.78rem; color: var(--text-soft); font-weight: 500; }
-
-    /* Decoração linha divisória */
-    .divider-ornament {
-      display: flex; align-items: center; gap: 16px;
-      max-width: var(--max); margin: 0 auto;
-      padding: 0 5%;
-    }
-    .divider-ornament .line { flex:1; height:1px; background: var(--border); }
-    .divider-ornament .gems { display:flex; gap:8px; }
-    .divider-ornament .gem {
-      width:6px; height:6px; border-radius:50%;
-      background: var(--caramel); opacity:0.5;
-    }
-    .divider-ornament .gem:nth-child(2){ opacity:1; width:8px; height:8px; }
-
-    /* =============================================
-       URGÊNCIA / COUNTDOWN
-       ============================================= */
-    #urgencia {
-      background: linear-gradient(90deg, var(--caramel-dk) 0%, var(--caramel) 50%, var(--caramel-dk) 100%);
-      padding: 14px 5%;
-      text-align: center;
-      position: relative;
-    }
-    #urgencia p {
-      font-size: 0.9rem; font-weight: 600; color: var(--white);
-      display: flex; align-items: center; justify-content: center;
-      gap: 10px; flex-wrap: wrap;
-    }
-    #urgencia .timer-wrap {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: rgba(0,0,0,0.25); border-radius: 6px; padding: 3px 10px;
-    }
-    #urgencia .timer-label { font-size: 0.72rem; font-weight: 500; }
-    #countdown { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; }
-
-    /* =============================================
-       BENEFÍCIOS
-       ============================================= */
-    #beneficios {
-      padding: 100px 5%;
-      max-width: var(--max); margin: 0 auto;
-    }
-    .section-head { text-align: center; margin-bottom: 60px; }
-    .section-head h2 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      margin-top: 12px; margin-bottom: 16px;
-    }
-    .section-head p {
-      font-size: 1.05rem; color: var(--cream-muted);
-      max-width: 560px; margin: 0 auto; line-height: 1.75;
-    }
-
-    .beneficios-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media(min-width:600px){ .beneficios-grid{ grid-template-columns: repeat(2,1fr); } }
-    @media(min-width:900px){ .beneficios-grid{ grid-template-columns: repeat(3,1fr); } }
-
-    .beneficio-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 28px;
-      transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
-      position: relative; overflow: hidden;
-    }
-    .beneficio-card::before {
-      content: '';
-      position: absolute; top:0; left:0; right:0; height:2px;
-      background: linear-gradient(90deg, transparent, var(--caramel), transparent);
-      opacity:0; transition: opacity 0.3s;
-    }
-    .beneficio-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(200,115,42,0.4);
-      box-shadow: 0 20px 48px rgba(0,0,0,0.4);
-    }
-    .beneficio-card:hover::before { opacity:1; }
-
-    .beneficio-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: rgba(200,115,42,0.15);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 20px;
-    }
-    .beneficio-icon svg { width:26px; height:26px; }
-
-    .beneficio-card h3 {
-      font-family: 'Syne', sans-serif; font-weight: 700;
-      font-size: 1.1rem; margin-bottom: 10px;
-    }
-    .beneficio-card p {
-      font-size: 0.9rem; line-height: 1.7; color: var(--cream-muted);
-    }
-
-    /* =============================================
-       TRANSFORMAÇÃO (antes/depois)
-       ============================================= */
-    #transformacao {
-      padding: 100px 5%;
-      background: var(--bg-2);
-      position: relative; overflow: hidden;
-    }
-    #transformacao::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(200,115,42,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .transform-wrap {
-      max-width: var(--max); margin: 0 auto;
-    }
-    .transform-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px; margin-top: 48px;
-    }
-    @media(min-width:768px){ .transform-cards{ grid-template-columns:1fr auto 1fr; align-items:center; } }
-
-    .transform-arrow {
-      text-align:center;
-      font-family:'Syne',sans-serif; font-weight:800;
-      font-size:2rem; color:var(--caramel);
-    }
-
-    .transform-card {
-      border-radius: 20px; padding: 32px;
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .transform-card.before {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .transform-card.after {
-      background: rgba(200,115,42,0.1);
-      border: 1px solid rgba(200,115,42,0.3);
-    }
-    .transform-card .tag {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
-      text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
-      display: inline-block; width: fit-content;
-    }
-    .before .tag { background: rgba(255,255,255,0.08); color: var(--text-soft); }
-    .after .tag { background: var(--caramel); color: var(--white); }
-
-    .transform-item {
-      display: flex; align-items: flex-start; gap: 12px;
-      font-size: 0.95rem; line-height: 1.6;
-    }
-    .transform-item .icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
-    .before .icon { color: var(--text-soft); }
-    .after .icon { color: var(--gold); }
-
-    /* =============================================
-       O CURSO — MÓDULOS
-       ============================================= */
-    #curso {
-      padding: 100px 5%;
-      max-width: var(--max); margin: 0 auto;
-    }
-    .modulos-list {
-      display: flex; flex-direction: column; gap: 0;
-      border: 1px solid var(--border); border-radius: 20px;
-      overflow: hidden; margin-top: 48px;
-    }
-    .modulo {
-      padding: 32px;
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 20px; align-items: start;
-      transition: background 0.3s;
-    }
-    .modulo:last-child { border-bottom: none; }
-    .modulo:hover { background: rgba(200,115,42,0.06); }
-
-    .modulo-num {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: 2rem; color: rgba(200,115,42,0.25);
-      line-height: 1;
-    }
-    .modulo-content h3 {
-      font-family: 'Syne', sans-serif; font-weight: 700;
-      font-size: 1.1rem; margin-bottom: 8px;
-    }
-    .modulo-content p {
-      font-size: 0.9rem; line-height: 1.7; color: var(--cream-muted);
-    }
-    .modulo-tags {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
-    }
-    .modulo-tag {
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
-      padding: 3px 10px; border-radius: 100px;
-      border: 1px solid var(--border);
-      color: var(--caramel-lt);
-    }
-
-    /* =============================================
-       DEPOIMENTOS
-       ============================================= */
-    #depoimentos {
-      padding: 100px 5%;
-      background: var(--bg-2);
-    }
-    .depo-inner { max-width: var(--max); margin: 0 auto; }
-
-    .depo-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px; margin-top: 48px;
-    }
-    @media(min-width:640px){ .depo-grid{ grid-template-columns:repeat(2,1fr); } }
-    @media(min-width:960px){ .depo-grid{ grid-template-columns:repeat(3,1fr); } }
-
-    .depo-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px; padding: 28px;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .depo-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
-    .depo-card.featured {
-      border-color: rgba(200,115,42,0.5);
-      grid-column: 1/-1;
-      background: rgba(200,115,42,0.08);
-    }
-    @media(min-width:960px){ .depo-card.featured{ grid-column:auto; } }
-
-    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
-    .depo-text {
-      font-size: 0.95rem; line-height: 1.75; color: var(--cream);
-      font-style: italic; margin-bottom: 20px;
-    }
-    .depo-author {
-      display: flex; align-items: center; gap: 12px;
-      padding-top: 16px; border-top: 1px solid var(--border-soft);
-    }
-    .depo-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--caramel-dk), var(--gold));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.85rem; color: var(--white);
-      flex-shrink: 0;
-    }
-    .depo-info .name { font-weight: 600; font-size: 0.9rem; }
-    .depo-info .city { font-size: 0.78rem; color: var(--text-soft); }
-
-    /* =============================================
-       OFERTA
-       ============================================= */
-    #oferta {
-      padding: 100px 5%;
-      position: relative; overflow: hidden;
-    }
-    #oferta::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(200,115,42,0.1) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .oferta-wrap { max-width: 620px; margin: 0 auto; text-align: center; position: relative; z-index:1; }
-    .oferta-wrap h2 { font-size: clamp(2rem,5vw,3rem); margin: 12px 0 40px; }
-
-    .oferta-box {
-      border: 1px solid rgba(200,115,42,0.4);
-      border-radius: 24px; padding: 40px 32px;
-      background: rgba(200,115,42,0.07);
-      position: relative; margin-bottom: 24px;
-    }
-    .oferta-badge {
-      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-      background: var(--caramel); color: var(--white);
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; padding: 5px 20px; border-radius: 100px;
-      white-space: nowrap;
-    }
-
-    .oferta-includes {
-      list-style: none; text-align: left;
-      display: flex; flex-direction: column; gap: 0;
-      margin-bottom: 36px;
-    }
-    .oferta-includes li {
-      display: flex; align-items: center; gap: 12px;
-      padding: 13px 0; border-bottom: 1px solid var(--border-soft);
-      font-size: 0.95rem; color: var(--cream);
-    }
-    .oferta-includes li:last-child { border-bottom: none; }
-    .check {
-      width: 22px; height: 22px; border-radius: 50%;
-      background: rgba(76,175,80,0.2); border: 1px solid rgba(76,175,80,0.4);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; font-size: 0.75rem; color: var(--success);
-    }
-
-    .price-block { margin: 28px 0; }
-    .price-de { font-size: 1rem; color: var(--text-soft); text-decoration: line-through; }
-    .price-por {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: clamp(3.5rem,8vw,5.5rem); line-height: 1;
-      color: var(--cream); display: block;
-    }
-    .price-parcel { font-size: 0.9rem; color: var(--cream-muted); }
-
-    /* =============================================
-       GARANTIA
-       ============================================= */
-    #garantia {
-      padding: 80px 5%;
-      max-width: var(--max); margin: 0 auto;
-    }
-    .garantia-box {
-      border: 1px solid var(--border);
-      border-radius: 24px; padding: 48px;
-      background: var(--bg-card);
-      display: grid; grid-template-columns: 1fr;
-      gap: 32px; align-items: center; text-align: center;
-    }
-    @media(min-width:640px){
-      .garantia-box{ grid-template-columns: auto 1fr; text-align:left; }
-    }
-    .garantia-seal {
-      width: 120px; height: 120px; border-radius: 50%;
-      border: 3px solid var(--caramel);
-      background: rgba(200,115,42,0.1);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      margin: 0 auto;
-      flex-shrink: 0;
-    }
-    .garantia-seal .days {
-      font-family: 'Syne', sans-serif; font-weight: 800;
-      font-size: 2.2rem; color: var(--gold); line-height: 1;
-    }
-    .garantia-seal .word {
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--caramel-lt);
-    }
-    .garantia-text h3 {
-      font-family: 'Syne', sans-serif; font-weight: 700;
-      font-size: 1.5rem; margin-bottom: 12px;
-    }
-    .garantia-text p { font-size: 0.95rem; line-height: 1.75; color: var(--cream-muted); }
-
-    /* =============================================
-       FAQ
-       ============================================= */
-    #faq {
-      padding: 100px 5%;
-      background: var(--bg-2);
-    }
-    .faq-inner { max-width: 720px; margin: 0 auto; }
-    .faq-inner .section-head { margin-bottom: 48px; }
-
-    .faq-list { display: flex; flex-direction: column; gap: 0; }
-    .faq-item { border-top: 1px solid var(--border); }
-    .faq-item:last-child { border-bottom: 1px solid var(--border); }
-
-    .faq-btn {
-      width: 100%; background: none; border: none;
-      padding: 22px 0; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 16px; text-align: left;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem; font-weight: 600;
-      color: var(--cream); transition: color 0.2s;
-    }
-    .faq-btn:hover { color: var(--caramel-lt); }
-    .faq-icon {
-      width: 28px; height: 28px; border-radius: 50%;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: transform 0.3s var(--ease), background 0.3s, border-color 0.3s;
-      color: var(--caramel);
-    }
-    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--caramel); border-color: var(--caramel); color: var(--white); }
-    .faq-body {
-      max-height: 0; overflow: hidden;
-      transition: max-height 0.4s var(--ease);
-    }
-    .faq-body p {
-      font-size: 0.95rem; line-height: 1.8;
-      color: var(--cream-muted); padding-bottom: 22px;
-    }
-
-    /* =============================================
-       CTA FINAL
-       ============================================= */
-    #cta-final {
-      padding: 120px 5%; text-align: center;
-      position: relative; overflow: hidden;
-    }
-    #cta-final::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(200,115,42,0.13) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .cta-final-inner { max-width: 660px; margin: 0 auto; position: relative; z-index:1; }
-    .cta-final-inner h2 { font-size: clamp(2rem,5vw,3.5rem); margin: 12px 0 24px; }
-    .cta-final-inner p { font-size: 1.05rem; color: var(--cream-muted); margin-bottom: 40px; line-height: 1.75; }
-
-    /* =============================================
-       FOOTER
-       ============================================= */
-    footer {
-      padding: 32px 5%;
-      border-top: 1px solid var(--border);
-      display: flex; flex-direction: column;
-      align-items: center; gap: 12px;
-      text-align: center;
-      font-size: 0.82rem; color: var(--text-soft);
-    }
-    footer a { color: var(--caramel-lt); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    /* =============================================
-       BOTÕES
-       ============================================= */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700; font-size: 0.95rem;
-      padding: 16px 32px; border-radius: 12px;
-      border: none; cursor: pointer; text-decoration: none;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .btn::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: rgba(255,255,255,0.12);
-      opacity: 0; transition: opacity 0.2s;
-    }
-    .btn:hover::after { opacity:1; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn:active { transform: translateY(0) scale(0.98); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--caramel-lt), var(--caramel));
-      color: var(--white);
-      box-shadow: 0 4px 20px rgba(200,115,42,0.4);
-    }
-    .btn-primary:hover { box-shadow: 0 8px 32px rgba(200,115,42,0.55); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--cream);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover { border-color: rgba(200,115,42,0.5); }
-
-    .btn-lg { padding: 20px 40px; font-size: 1.05rem; border-radius: 14px; }
-    .btn-full { width: 100%; }
-
-    .btn-pulse {
-      animation: pulse-btn 2.5s ease-in-out infinite;
-    }
-
-    /* =============================================
-       STICKY BAR MOBILE
-       ============================================= */
-    #sticky-cta {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
-      padding: 10px 16px 14px;
-      background: rgba(10,6,2,0.97);
-      border-top: 1px solid var(--border);
-      transform: translateY(100%);
-      transition: transform 0.4s var(--ease);
-    }
-    #sticky-cta.show { transform: translateY(0); }
-    #sticky-cta a {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, var(--caramel-lt), var(--caramel));
-      color: var(--white); font-weight: 700; font-size: 0.95rem;
-      padding: 15px; border-radius: 12px; text-decoration: none;
-      box-shadow: 0 4px 20px rgba(200,115,42,0.4);
-    }
-    .sticky-price { opacity: 0.75; font-size: 0.82rem; font-weight: 500; }
-
-    /* =============================================
-       REVEAL / ANIMAÇÕES
-       ============================================= */
-    .reveal {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-    }
-    .reveal.visible { opacity:1; transform: none; }
-    .reveal-left { opacity:0; transform: translateX(-28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-    .reveal-left.visible { opacity:1; transform:none; }
-    .reveal-right { opacity:0; transform: translateX(28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-    .reveal-right.visible { opacity:1; transform:none; }
-    .d1 { transition-delay: 0.08s; }
-    .d2 { transition-delay: 0.16s; }
-    .d3 { transition-delay: 0.24s; }
-    .d4 { transition-delay: 0.32s; }
-    .d5 { transition-delay: 0.40s; }
-    .d6 { transition-delay: 0.48s; }
-
-    /* =============================================
-       KEYFRAMES
-       ============================================= */
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50%       { transform: translateY(-16px) rotate(1deg); }
-    }
-    @keyframes blink {
-      0%, 100% { opacity:1; } 50% { opacity:0.3; }
-    }
-    @keyframes pulse-btn {
-      0%, 100% { box-shadow: 0 4px 20px rgba(200,115,42,0.4); }
-      50%       { box-shadow: 0 4px 40px rgba(200,115,42,0.75); }
-    }
-    @keyframes spin-slow {
-      to { transform: rotate(360deg); }
-    }
-
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mestria em Café — Curso Profissional</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <style>
+    /* =============================================================
+   MESTRIA EM CAFÉ — Landing Page
+   Style Guide: Luxury Editorial · Warm Neutrals · Gold Accents
+   ============================================================= */
 
-  <!-- ==========================================
-       BARRA DE URGÊNCIA
-       ========================================== -->
-  <div id="urgencia">
-    <p>
-      🔥 Oferta de lançamento encerra em
-      <span class="timer-wrap">
-        <span class="timer-label">⏱</span>
-        <span id="countdown">30:00</span>
-      </span>
-      — apenas <strong>R$ 97</strong>
-    </p>
-  </div>
+/* ---------- TOKENS ---------- */
+:root {
+  --cream:      #FAF7F2;
+  --beige:      #F0E8D8;
+  --brown-lt:   #C4A882;
+  --brown:      #8B6347;
+  --brown-dk:   #4A2E1A;
+  --gold:       #C9913A;
+  --gold-lt:    #E8BF6A;
+  --white:      #FFFFFF;
+  --ink:        #1C1008;
+  --ink-soft:   #5C3D28;
 
-  <!-- ==========================================
-       NAV
-       ========================================== -->
-  <nav id="nav">
-    <a class="nav-brand" href="#">Pudim <span>Nu Copo</span></a>
-    <a href="https://seulink.com/checkout" class="nav-cta" target="_blank">Garantir acesso · R$ 97</a>
-  </nav>
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'DM Sans', sans-serif;
 
-  <!-- ==========================================
-       HERO
-       ========================================== -->
-  <section id="hero">
+  /* spacing scale */
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s5: 3rem;
+  --s6: 5rem;
+  --s7: 8rem;
 
-    <div class="hero-badge">
-      <span class="dot"></span>
-      <span>Curso aberto — vagas limitadas</span>
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  --shadow-card: 0 4px 32px rgba(74,46,26,0.10);
+  --shadow-btn:  0 8px 24px rgba(201,145,58,0.35);
+  --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a  { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ---------- CONTAINER ---------- */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--s3);
+}
+
+/* ---------- SECTION LABELS ---------- */
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--s2);
+}
+.section-label.light { color: var(--gold-lt); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brown-dk);
+  margin-bottom: var(--s2);
+}
+
+.section-desc {
+  color: var(--ink-soft);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--s5);
+}
+
+/* =============================================================
+   NAVBAR
+   ============================================================= */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(250,247,242,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(196,168,130,0.2);
+  transition: box-shadow var(--transition);
+}
+.navbar.scrolled { box-shadow: 0 2px 20px rgba(74,46,26,0.08); }
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brown-dk);
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.logo span { color: var(--gold); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--s1);
+  z-index: 110;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--brown-dk);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Nav menu */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color var(--transition);
+}
+.nav-link:hover { color: var(--gold); }
+
+.nav-cta {
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--gold);
+  color: var(--white);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), transform var(--transition);
+}
+.nav-cta:hover { background: var(--brown); transform: translateY(-1px); }
+
+/* =============================================================
+   BUTTONS
+   ============================================================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  background: var(--gold);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover {
+  background: var(--brown);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(201,145,58,0.45);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary.large { font-size: 1.1rem; padding: 1rem 2.5rem; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--brown-dk);
+  border: 1.5px solid var(--brown-lt);
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+.btn-ghost:hover {
+  background: var(--beige);
+  border-color: var(--brown);
+  color: var(--brown);
+}
+
+/* =============================================================
+   HERO
+   ============================================================= */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: var(--brown-dk);
+  overflow: hidden;
+  padding: 120px 0 var(--s7);
+}
+
+/* subtle noise texture overlay */
+.hero-bg-texture {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(201,145,58,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 80%, rgba(139,99,71,0.25) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; z-index: 2; max-width: 760px; }
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  border: 1px solid rgba(232,191,106,0.35);
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  margin-bottom: var(--s3);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: var(--s3);
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-lt);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(250,247,242,0.75);
+  max-width: 580px;
+  margin-bottom: var(--s4);
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s5);
+}
+
+/* Trust bar */
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  flex-direction: column;
+}
+.trust-item strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold-lt);
+}
+.trust-item span {
+  font-size: 0.8rem;
+  color: rgba(250,247,242,0.6);
+  letter-spacing: 0.03em;
+}
+.trust-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(196,168,130,0.3);
+}
+
+/* Decorative floating beans */
+.hero-deco { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.bean {
+  position: absolute;
+  font-size: 6rem;
+  color: rgba(201,145,58,0.06);
+  animation: floatBean 8s ease-in-out infinite;
+}
+.bean--1 { top: 12%; right: 8%;  animation-delay: 0s;   font-size: 9rem; }
+.bean--2 { top: 55%; right: 18%; animation-delay: 2.5s; font-size: 5rem; }
+.bean--3 { top: 75%; right: 4%;  animation-delay: 5s;   font-size: 7rem; }
+
+@keyframes floatBean {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-22px) rotate(8deg); }
+}
+
+/* =============================================================
+   SOBRE
+   ============================================================= */
+.sobre {
+  padding: var(--s7) 0;
+  background: var(--cream);
+}
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s6);
+  align-items: center;
+}
+
+.sobre-img-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.sobre-placeholder {
+  background: linear-gradient(135deg, var(--brown-dk), var(--brown));
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+  color: var(--cream);
+}
+.coffee-icon { font-size: 5rem; }
+.sobre-placeholder p {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-align: center;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.sobre-badge-float {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  background: var(--gold);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+}
+
+.sobre-text p {
+  color: var(--ink-soft);
+  margin-bottom: var(--s2);
+}
+
+.sobre-list {
+  margin-top: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+.sobre-list li {
+  font-size: 0.95rem;
+  color: var(--brown-dk);
+  font-weight: 500;
+}
+
+/* =============================================================
+   APRENDA — MÓDULOS
+   ============================================================= */
+.aprenda {
+  padding: var(--s7) 0;
+  background: var(--beige);
+}
+
+.modulos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+}
+
+.modulo-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: var(--s4) var(--s3);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.modulo-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.modulo-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(74,46,26,0.14); }
+.modulo-card:hover::before { opacity: 1; }
+
+.modulo-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--beige);
+  line-height: 1;
+  margin-bottom: var(--s2);
+}
+.modulo-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown-dk);
+  margin-bottom: var(--s1);
+}
+.modulo-card p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* =============================================================
+   DIFERENCIAIS
+   ============================================================= */
+.diferenciais {
+  padding: var(--s7) 0;
+  background: var(--cream);
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s3);
+}
+
+.diff-item {
+  text-align: center;
+  padding: var(--s4) var(--s2);
+}
+.diff-icon {
+  font-size: 2.2rem;
+  margin-bottom: var(--s2);
+}
+.diff-item h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brown-dk);
+  margin-bottom: var(--s1);
+}
+.diff-item p {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* =============================================================
+   PROFESSOR
+   ============================================================= */
+.professor {
+  padding: var(--s7) 0;
+  background: var(--beige);
+}
+
+.prof-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--s6);
+  align-items: center;
+}
+
+.prof-visual { display: flex; flex-direction: column; align-items: center; gap: var(--s3); }
+
+.prof-avatar {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brown), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 6px var(--beige), 0 0 0 10px var(--brown-lt);
+}
+.prof-initials {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.prof-credenciais {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  width: 100%;
+}
+.cred-item {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem var(--s2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brown-dk);
+  text-align: center;
+  border: 1px solid rgba(196,168,130,0.35);
+}
+
+.prof-text p {
+  color: var(--ink-soft);
+  margin-bottom: var(--s2);
+}
+.prof-text p:last-child {
+  font-style: italic;
+  color: var(--brown);
+  font-size: 1.05rem;
+}
+
+/* =============================================================
+   CHECKOUT
+   ============================================================= */
+.checkout {
+  padding: var(--s7) 0;
+  background: var(--brown-dk);
+  position: relative;
+  overflow: hidden;
+}
+.checkout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,145,58,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.checkout-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s5);
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,145,58,0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--s5);
+  position: relative;
+  z-index: 1;
+}
+
+.checkout-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: var(--s3);
+}
+
+.checkout-includes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.checkout-includes li {
+  font-size: 0.95rem;
+  color: rgba(250,247,242,0.8);
+  font-weight: 500;
+}
+
+/* Price */
+.checkout-right {
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  padding: var(--s4);
+  text-align: center;
+}
+.price-old {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  margin-bottom: var(--s1);
+}
+.price-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1;
+  color: var(--brown-dk);
+  margin-bottom: var(--s1);
+}
+.price-cur   { font-size: 1.5rem; font-weight: 700; margin-top: 0.4rem; margin-right: 0.2rem; }
+.price-val   { font-family: var(--font-display); font-size: 5rem; font-weight: 900; }
+.price-cents { font-size: 1.5rem; font-weight: 700; margin-top: 0.4rem; }
+
+.price-pix {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: var(--s3);
+}
+
+.btn-checkout {
+  display: block;
+  width: 100%;
+  background: var(--gold);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  box-shadow: var(--shadow-btn);
+  transition: background var(--transition), transform var(--transition);
+  margin-bottom: var(--s2);
+}
+.btn-checkout:hover { background: var(--brown); transform: translateY(-2px); }
+
+.checkout-trust {
+  display: flex;
+  justify-content: center;
+  gap: var(--s3);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* =============================================================
+   DEPOIMENTOS
+   ============================================================= */
+.depoimentos {
+  padding: var(--s7) 0;
+  background: var(--cream);
+}
+
+.stars-global {
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-top: var(--s2);
+}
+.stars-global span {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+}
+
+.depo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+}
+
+.depo-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: var(--s4);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  transition: transform var(--transition);
+}
+.depo-card:hover { transform: translateY(-3px); }
+
+.depo-stars { color: var(--gold); font-size: 1rem; letter-spacing: 0.1em; }
+
+.depo-card p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  flex: 1;
+  font-style: italic;
+}
+
+.depo-author {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  border-top: 1px solid var(--beige);
+  padding-top: var(--s2);
+}
+.depo-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brown-lt), var(--brown));
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.depo-author strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--brown-dk);
+}
+.depo-author span {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* =============================================================
+   FAQ
+   ============================================================= */
+.faq {
+  padding: var(--s7) 0;
+  background: var(--beige);
+}
+
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.faq-item {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: var(--s3) var(--s3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brown-dk);
+  transition: color var(--transition);
+}
+.faq-question:hover { color: var(--gold); }
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--brown-dk);
+  font-size: 1.3rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), background var(--transition);
+}
+.faq-question[aria-expanded="true"] .faq-icon {
+  transform: rotate(45deg);
+  background: var(--gold);
+  color: var(--white);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.faq-answer p {
+  padding: 0 var(--s3) var(--s3);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+.faq-answer.open { max-height: 400px; }
+
+/* =============================================================
+   CTA FINAL
+   ============================================================= */
+.cta-final {
+  padding: var(--s7) 0;
+  background: var(--brown-dk);
+  position: relative;
+  overflow: hidden;
+}
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(201,145,58,0.18) 0%, transparent 70%);
+}
+.cta-final-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}
+.cta-final-inner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: var(--s3);
+}
+.cta-final-inner h2 em { color: var(--gold-lt); font-style: italic; }
+.cta-final-inner p {
+  color: rgba(250,247,242,0.7);
+  margin-bottom: var(--s4);
+}
+
+/* =============================================================
+   FOOTER
+   ============================================================= */
+.footer {
+  background: var(--ink);
+  padding: var(--s6) 0 var(--s4);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--s5);
+  margin-bottom: var(--s5);
+}
+
+.footer-brand .logo { margin-bottom: var(--s2); color: var(--cream); }
+.footer-brand .logo span { color: var(--gold-lt); }
+.footer-brand p {
+  font-size: 0.875rem;
+  color: rgba(250,247,242,0.5);
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.footer-links h5,
+.footer-contact h5 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: var(--s2);
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer-links a {
+  font-size: 0.875rem;
+  color: rgba(250,247,242,0.55);
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--gold-lt); }
+
+.footer-contact p {
+  font-size: 0.875rem;
+  color: rgba(250,247,242,0.55);
+  margin-bottom: 0.4rem;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: var(--s3);
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: rgba(250,247,242,0.3);
+}
+.footer-legal {
+  display: flex;
+  gap: var(--s3);
+}
+.footer-legal a {
+  font-size: 0.8rem;
+  color: rgba(250,247,242,0.3);
+  transition: color var(--transition);
+}
+.footer-legal a:hover { color: var(--gold-lt); }
+
+/* =============================================================
+   STICKY CTA MOBILE
+   ============================================================= */
+.sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 90;
+  padding: var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom));
+  background: rgba(250,247,242,0.97);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(196,168,130,0.25);
+  box-shadow: 0 -4px 24px rgba(74,46,26,0.12);
+}
+.sticky-btn {
+  display: block;
+  width: 100%;
+  background: var(--gold);
+  color: var(--white);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.9rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  transition: background var(--transition);
+}
+.sticky-btn:hover { background: var(--brown); }
+.sticky-cta.visible { display: block; }
+
+/* =============================================================
+   SCROLL ANIMATIONS
+   ============================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger children of grids */
+.modulos-grid  .reveal:nth-child(2) { transition-delay: 0.1s; }
+.modulos-grid  .reveal:nth-child(3) { transition-delay: 0.2s; }
+.modulos-grid  .reveal:nth-child(4) { transition-delay: 0.3s; }
+.modulos-grid  .reveal:nth-child(5) { transition-delay: 0.4s; }
+.modulos-grid  .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+.diff-grid  .reveal:nth-child(2) { transition-delay: 0.1s; }
+.diff-grid  .reveal:nth-child(3) { transition-delay: 0.2s; }
+.diff-grid  .reveal:nth-child(4) { transition-delay: 0.3s; }
+
+.depo-grid  .reveal:nth-child(2) { transition-delay: 0.1s; }
+.depo-grid  .reveal:nth-child(3) { transition-delay: 0.2s; }
+.depo-grid  .reveal:nth-child(4) { transition-delay: 0.3s; }
+.depo-grid  .reveal:nth-child(5) { transition-delay: 0.4s; }
+.depo-grid  .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+/* =============================================================
+   RESPONSIVE — TABLET
+   ============================================================= */
+@media (max-width: 900px) {
+  .modulos-grid { grid-template-columns: repeat(2, 1fr); }
+  .diff-grid    { grid-template-columns: repeat(2, 1fr); }
+  .sobre-grid   { grid-template-columns: 1fr; }
+  .sobre-visual { max-width: 440px; margin: 0 auto; }
+  .prof-grid    { grid-template-columns: 1fr; }
+  .prof-visual  { flex-direction: row; gap: var(--s4); align-items: flex-start; }
+  .checkout-wrap { grid-template-columns: 1fr; gap: var(--s4); }
+  .depo-grid    { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid  { grid-template-columns: 1fr 1fr; }
+}
+
+/* =============================================================
+   RESPONSIVE — MOBILE
+   ============================================================= */
+@media (max-width: 600px) {
+  :root { --s6: 4rem; --s7: 5rem; }
+
+  /* Navbar */
+  .hamburger { display: flex; }
+  .nav-menu {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--cream);
+    padding: 80px var(--s3) var(--s4);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    transform: translateY(-110%);
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 8px 32px rgba(74,46,26,0.12);
+    z-index: 105;
+  }
+  .nav-menu.open { transform: translateY(0); }
+  .nav-link {
+    width: 100%;
+    padding: var(--s2) 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--beige);
+  }
+  .nav-cta {
+    margin-top: var(--s3);
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem 1.25rem;
+  }
+
+  /* Hero */
+  .hero { padding: 100px 0 120px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .hero-trust    { flex-direction: column; align-items: flex-start; gap: var(--s2); }
+  .trust-divider { width: 40px; height: 1px; }
+
+  /* Grids → single column */
+  .modulos-grid { grid-template-columns: 1fr; }
+  .diff-grid    { grid-template-columns: 1fr 1fr; }
+  .depo-grid    { grid-template-columns: 1fr; }
+  .footer-grid  { grid-template-columns: 1fr; }
+
+  .prof-visual { flex-direction: column; align-items: center; }
+
+  .checkout-wrap { padding: var(--s3); gap: var(--s3); }
+
+  /* Sticky */
+  .sticky-cta { display: none; }
+  .sticky-cta.visible { display: block; }
+
+  /* Extra bottom space for sticky button */
+  .footer { padding-bottom: calc(var(--s6) + 80px); }
+}
+  </style>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <a href="#" class="logo">☕ <span>Mestria</span></a>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#aprenda" class="nav-link">O que você aprende</a>
+        <a href="#professor" class="nav-link">Professor</a>
+        <a href="#depoimentos" class="nav-link">Depoimentos</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#checkout" class="nav-cta">Quero me inscrever</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-texture"></div>
+    <div class="container hero-inner">
+      <div class="hero-badge reveal">Vagas limitadas · Turma 2025</div>
+
+      <h1 class="hero-title reveal">
+        Da xícara comum<br />
+        <em>ao café de autor.</em>
+      </h1>
+
+      <p class="hero-subtitle reveal">
+        O método completo para quem quer dominar a arte do café especialidade —
+        da torra ao coador — com aulas práticas, teoria de barista e certificação profissional.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a href="#checkout" class="btn-primary">Garantir minha vaga →</a>
+        <a href="#sobre" class="btn-ghost">Conhecer o curso</a>
+      </div>
+
+      <div class="hero-trust reveal">
+        <div class="trust-item">
+          <strong>+1.200</strong>
+          <span>alunos formados</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <strong>4.9★</strong>
+          <span>avaliação média</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <strong>Certificado</strong>
+          <span>profissional incluso</span>
+        </div>
+      </div>
     </div>
 
-    <h1 class="hero-title display">
-      Aprenda a fazer o pudim perfeito
-      <span class="line2">e venda todos os dias</span>
-    </h1>
-
-    <p class="hero-sub">
-      Um método completo para dominar a receita, montar um cardápio com +15 sabores irresistíveis e transformar o pudim nu copo na sua principal fonte de renda.
-    </p>
-
-    <div class="hero-actions">
-      <a href="https://seulink.com/checkout" class="btn btn-primary btn-lg btn-pulse" target="_blank">
-        🍮 Quero aprender agora
-      </a>
-      <a href="#curso" class="btn btn-ghost btn-lg">Ver o que você aprende</a>
+    <!-- Decorative floating bean -->
+    <div class="hero-deco" aria-hidden="true">
+      <div class="bean bean--1">◉</div>
+      <div class="bean bean--2">◉</div>
+      <div class="bean bean--3">◉</div>
     </div>
-
-    <!-- SVG do Pudim em Copo -->
-    <div class="hero-visual">
-      <svg class="pudim-cup" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Sombra/reflexo base -->
-        <ellipse cx="160" cy="358" rx="80" ry="14" fill="rgba(200,115,42,0.3)"/>
-
-        <!-- Copo — corpo principal -->
-        <path d="M68 100 L82 330 Q82 344 96 344 L224 344 Q238 344 238 330 L252 100 Z" fill="#2A1A08" stroke="#6B3E1A" stroke-width="1.5"/>
-
-        <!-- Reflexo lateral esquerdo do copo -->
-        <path d="M68 100 L82 330 Q82 336 86 340 L76 100 Z" fill="rgba(255,255,255,0.05)"/>
-
-        <!-- Tampa/borda superior do copo -->
-        <rect x="58" y="88" width="204" height="22" rx="11" fill="#3A2410" stroke="#7A4E22" stroke-width="1.5"/>
-
-        <!-- Camada calda caramelo no fundo -->
-        <path d="M84 310 L86 330 Q86 340 96 340 L224 340 Q234 340 234 330 L236 310 Z" fill="#7A3A0A"/>
-
-        <!-- Camada pudim principal — cor caramelo médio -->
-        <path d="M82 155 L84 310 L236 310 L238 155 Z" fill="#C8732A"/>
-        <!-- Gradiente escuro no pudim -->
-        <path d="M82 155 L84 310 L120 310 L118 155 Z" fill="rgba(0,0,0,0.1)"/>
-        <path d="M202 155 L200 310 L236 310 L238 155 Z" fill="rgba(0,0,0,0.08)"/>
-
-        <!-- Calda escorrendo na borda -->
-        <path d="M130 108 Q134 122 132 140 Q131 150 136 155" stroke="#9A4510" stroke-width="8" stroke-linecap="round" fill="none"/>
-        <path d="M172 109 Q176 126 174 145 Q173 152 178 155" stroke="#9A4510" stroke-width="6" stroke-linecap="round" fill="none"/>
-        <path d="M155 108 Q157 118 156 130 Q155 138 158 150 Q160 154 162 155" stroke="#A84D12" stroke-width="5" stroke-linecap="round" fill="none"/>
-
-        <!-- Superfície do pudim — caramelo dourado -->
-        <ellipse cx="160" cy="155" rx="78" ry="22" fill="#D4841A"/>
-        <!-- Brilho na superfície -->
-        <ellipse cx="148" cy="150" rx="28" ry="8" fill="rgba(232,184,75,0.45)" transform="rotate(-15 148 150)"/>
-        <ellipse cx="144" cy="148" rx="14" ry="4" fill="rgba(255,230,150,0.35)" transform="rotate(-15 144 148)"/>
-
-        <!-- Calda no topo da superfície -->
-        <path d="M106 148 Q130 138 160 155 Q182 165 205 152" stroke="#7A3A0A" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-        <!-- Grãos / textura do pudim -->
-        <circle cx="130" cy="200" r="2" fill="rgba(255,255,255,0.06)"/>
-        <circle cx="185" cy="220" r="2" fill="rgba(255,255,255,0.06)"/>
-        <circle cx="150" cy="260" r="2" fill="rgba(255,255,255,0.05)"/>
-
-        <!-- Logo no copo -->
-        <circle cx="160" cy="235" r="46" fill="rgba(42,26,8,0.85)" stroke="#6B3E1A" stroke-width="1"/>
-        <text x="160" y="224" text-anchor="middle" font-family="'Syne', sans-serif" font-weight="800" font-size="14" fill="#E8943A">PUDIM</text>
-        <text x="160" y="240" text-anchor="middle" font-family="'Syne', sans-serif" font-weight="800" font-size="11" fill="#C8732A">NU COPO</text>
-        <text x="160" y="256" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="rgba(196,168,130,0.7)">SABOR CASEIRO</text>
-
-        <!-- Borda superior decorativa (listra dourada) -->
-        <path d="M58 88 Q160 82 262 88" stroke="#E8B84B" stroke-width="2" fill="none" opacity="0.5"/>
-
-        <!-- Colher decorativa -->
-        <g transform="translate(235,80) rotate(20)">
-          <rect x="-4" y="0" width="8" height="55" rx="4" fill="#C8C8A0" opacity="0.6"/>
-          <ellipse cx="0" cy="-8" rx="9" ry="12" fill="#C8C8A0" opacity="0.6"/>
-          <ellipse cx="0" cy="-8" rx="5" ry="8" fill="#E8E8C0" opacity="0.4"/>
-        </g>
-
-        <!-- Estrelas decorativas -->
-        <circle cx="46" cy="180" r="2.5" fill="#E8B84B" opacity="0.6"/>
-        <circle cx="278" cy="200" r="2" fill="#E8B84B" opacity="0.5"/>
-        <circle cx="52" cy="240" r="1.5" fill="#C8732A" opacity="0.7"/>
-        <circle cx="270" cy="150" r="3" fill="#E8B84B" opacity="0.4"/>
-      </svg>
-    </div>
-
-    <!-- Estatísticas -->
-    <div class="hero-stats">
-      <div class="hero-stat reveal d1">
-        <span class="big">+800</span>
-        <span class="small">alunos formados</span>
-      </div>
-      <div class="hero-stat reveal d2">
-        <span class="big">4.9★</span>
-        <span class="small">avaliação média</span>
-      </div>
-      <div class="hero-stat reveal d3">
-        <span class="big">15+</span>
-        <span class="small">sabores exclusivos</span>
-      </div>
-      <div class="hero-stat reveal d4">
-        <span class="big">40+</span>
-        <span class="small">aulas em vídeo</span>
-      </div>
-    </div>
-
   </section>
 
-  <!-- Ornamento divisor -->
-  <div class="divider-ornament">
-    <div class="line"></div>
-    <div class="gems"><span class="gem"></span><span class="gem"></span><span class="gem"></span></div>
-    <div class="line"></div>
-  </div>
-
-  <!-- ==========================================
-       BENEFÍCIOS
-       ========================================== -->
-  <section id="beneficios">
-    <div class="section-head reveal">
-      <span class="label">Por que esse curso?</span>
-      <h2 class="display">O que você ganha<br><span class="accent">com o Pudim Nu Copo</span></h2>
-      <p>Não é só receita. É um sistema completo para você produzir, vender e lucrar todos os dias.</p>
-    </div>
-
-    <div class="beneficios-grid">
-
-      <div class="beneficio-card reveal d1">
-        <div class="beneficio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#E8943A" stroke-width="2" stroke-linecap="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-          </svg>
+  <!-- ========== SOBRE O CURSO ========== -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-visual reveal">
+          <div class="sobre-img-wrap">
+            <!-- Placeholder visual elegante -->
+            <div class="sobre-placeholder">
+              <div class="coffee-icon">☕</div>
+              <p>Mais de 40 aulas<br/>em vídeo HD</p>
+            </div>
+            <div class="sobre-badge-float">Novo ✦</div>
+          </div>
         </div>
-        <h3>Método passo a passo</h3>
-        <p>Do zero ao avançado. Aprenda como o profissional, mesmo sem nenhuma experiência anterior em confeitaria.</p>
-      </div>
 
-      <div class="beneficio-card reveal d2">
-        <div class="beneficio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#E8943A" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-          </svg>
+        <div class="sobre-text reveal">
+          <span class="section-label">Sobre o curso</span>
+          <h2 class="section-title">
+            Aprenda café do jeito certo — com quem vive isso.
+          </h2>
+          <p>
+            O curso <strong>Mestria em Café</strong> foi criado para transformar
+            amantes de café em profissionais confiantes. Em mais de 40 aulas em vídeo,
+            você vai entender os fundamentos da extração perfeita, desmistificar origens,
+            dominar métodos manuais e construir uma paleta sensorial apurada.
+          </p>
+          <p>
+            Seja você um barista iniciante, um empreendedor querendo abrir sua cafeteria,
+            ou simplesmente alguém que ama um bom café — esse curso foi feito para você.
+          </p>
+          <ul class="sobre-list">
+            <li>✦ 40+ aulas em vídeo HD</li>
+            <li>✦ Material de apoio em PDF</li>
+            <li>✦ Acesso vitalício à plataforma</li>
+            <li>✦ Certificado de conclusão profissional</li>
+            <li>✦ Comunidade exclusiva de alunos</li>
+          </ul>
         </div>
-        <h3>Acesso vitalício</h3>
-        <p>Sem prazo de expiração. Assista no seu tempo, quantas vezes quiser, com todas as atualizações incluídas.</p>
       </div>
-
-      <div class="beneficio-card reveal d3">
-        <div class="beneficio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#E8943A" stroke-width="2" stroke-linecap="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-        </div>
-        <h3>Garantia de 7 dias</h3>
-        <p>Não gostou por qualquer motivo? Devolvemos 100% do seu dinheiro, sem burocracia e sem questionamentos.</p>
-      </div>
-
-      <div class="beneficio-card reveal d1">
-        <div class="beneficio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#E8943A" stroke-width="2" stroke-linecap="round">
-            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-          </svg>
-        </div>
-        <h3>Módulo de vendas</h3>
-        <p>Aprenda a precificar, divulgar e criar clientes fixos. Transforme encomendas eventuais em renda mensal previsível.</p>
-      </div>
-
-      <div class="beneficio-card reveal d2">
-        <div class="beneficio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#E8943A" stroke-width="2" stroke-linecap="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-        </div>
-        <h3>Suporte direto</h3>
-        <p>Acesso ao grupo de alunos e suporte com o professor. Suas dúvidas resolvidas por quem realmente entende.</p>
-      </div>
-
-      <div class="beneficio-card reveal d3">
-        <div class="beneficio-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#E8943A" stroke-width="2" stroke-linecap="round">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-          </svg>
-        </div>
-        <h3>+15 sabores premiados</h3>
-        <p>Chocolate, Nutella, coco, maracujá, pistache e muito mais. Um cardápio completo para dominar o mercado local.</p>
-      </div>
-
     </div>
   </section>
 
-  <!-- ==========================================
-       TRANSFORMAÇÃO
-       ========================================== -->
-  <section id="transformacao">
-    <div class="transform-wrap">
-      <div class="section-head reveal">
-        <span class="label">Sua jornada</span>
-        <h2 class="display">Antes e <span class="accent">depois do curso</span></h2>
-        <p>Veja a diferença real que nossos alunos vivem em semanas.</p>
+  <!-- ========== O QUE VOCÊ VAI APRENDER ========== -->
+  <section class="aprenda" id="aprenda">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Conteúdo</span>
+        <h2 class="section-title">O que você vai aprender</h2>
+        <p class="section-desc">Módulos estruturados do básico ao avançado, para você evoluir no seu ritmo.</p>
       </div>
 
-      <div class="transform-cards">
+      <div class="modulos-grid">
 
-        <div class="transform-card before reveal-left">
-          <span class="tag">Antes do curso</span>
-          <div class="transform-item">
-            <span class="icon">✕</span>
-            <span>Pudim que não desenfoma direito ou fica cheio de bolhas</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✕</span>
-            <span>Calda que cristaliza ou fica amarga demais</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✕</span>
-            <span>Sem ideia de como cobrar ou divulgar o produto</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✕</span>
-            <span>Dependendo de outras fontes de renda instáveis</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✕</span>
-            <span>Receitas incompletas que falham na hora da prática</span>
-          </div>
+        <div class="modulo-card reveal">
+          <div class="modulo-num">01</div>
+          <h3>Fundamentos do Café</h3>
+          <p>História, origem, processamentos e como o grão influencia o sabor na xícara.</p>
         </div>
 
-        <div class="transform-arrow reveal">→</div>
+        <div class="modulo-card reveal">
+          <div class="modulo-num">02</div>
+          <h3>Moagem & Extração</h3>
+          <p>Pontos de moagem, granulometria, TDS, tempo e ratio — a ciência da extração perfeita.</p>
+        </div>
 
-        <div class="transform-card after reveal-right">
-          <span class="tag">Depois do curso</span>
-          <div class="transform-item">
-            <span class="icon">✓</span>
-            <span>Pudim liso, cremoso e perfeito toda vez, sem falhas</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✓</span>
-            <span>Calda no ponto exato com cor e sabor irresistíveis</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✓</span>
-            <span>Precificação correta, lucro real, clientes recorrentes</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✓</span>
-            <span>Renda fixa mensal com encomendas toda semana</span>
-          </div>
-          <div class="transform-item">
-            <span class="icon">✓</span>
-            <span>Cardápio diversificado com 15+ sabores exclusivos</span>
-          </div>
+        <div class="modulo-card reveal">
+          <div class="modulo-num">03</div>
+          <h3>Métodos Manuais</h3>
+          <p>V60, Chemex, AeroPress, French Press, Moka Pot — cada método com sua técnica ideal.</p>
+        </div>
+
+        <div class="modulo-card reveal">
+          <div class="modulo-num">04</div>
+          <h3>Espresso & Máquinas</h3>
+          <p>Calibração de máquinas, tamping, temperatura e como tirar espressos impecáveis.</p>
+        </div>
+
+        <div class="modulo-card reveal">
+          <div class="modulo-num">05</div>
+          <h3>Leite & Arte Latte</h3>
+          <p>Técnica de vaporização, textura do leite e introdução ao latte art clássico.</p>
+        </div>
+
+        <div class="modulo-card reveal">
+          <div class="modulo-num">06</div>
+          <h3>Análise Sensorial</h3>
+          <p>Cupping profissional, vocabulário sensorial, como identificar defeitos e qualidade.</p>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       O CURSO
-       ========================================== -->
-  <section id="curso">
-    <div class="section-head reveal">
-      <span class="label">Conteúdo completo</span>
-      <h2 class="display">O que você vai <span class="accent">aprender</span></h2>
-      <p>Mais de 40 aulas organizadas em módulos progressivos, do básico ao avançado.</p>
-    </div>
-
-    <div class="modulos-list">
-
-      <div class="modulo reveal">
-        <span class="modulo-num">01</span>
-        <div class="modulo-content">
-          <h3>Fundamentos e ingredientes</h3>
-          <p>Entenda a ciência por trás do pudim. Quais ingredientes fazem diferença, como substituir sem errar e como montar sua cozinha com o mínimo de investimento.</p>
-          <div class="modulo-tags">
-            <span class="modulo-tag">5 aulas</span>
-            <span class="modulo-tag">Ingredientes</span>
-            <span class="modulo-tag">Equipamentos</span>
-          </div>
-        </div>
+  <!-- ========== DIFERENCIAIS ========== -->
+  <section class="diferenciais">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Por que Mestria?</span>
+        <h2 class="section-title">O que nos diferencia</h2>
       </div>
 
-      <div class="modulo reveal">
-        <span class="modulo-num">02</span>
-        <div class="modulo-content">
-          <h3>A calda perfeita</h3>
-          <p>O ponto exato do caramelo — sem cristalizar, sem queimar, com a cor e o brilho certos. O segredo que separa o profissional do amador.</p>
-          <div class="modulo-tags">
-            <span class="modulo-tag">7 aulas</span>
-            <span class="modulo-tag">Técnica</span>
-            <span class="modulo-tag">Temperatura</span>
-          </div>
+      <div class="diff-grid">
+        <div class="diff-item reveal">
+          <div class="diff-icon">🏆</div>
+          <h4>Metodologia exclusiva</h4>
+          <p>Sequência de aprendizado desenvolvida para fixação real — não apenas teoria solta.</p>
+        </div>
+        <div class="diff-item reveal">
+          <div class="diff-icon">📱</div>
+          <h4>Aprenda onde quiser</h4>
+          <p>Plataforma responsiva, compatível com celular, tablet e computador. Sem complicação.</p>
+        </div>
+        <div class="diff-item reveal">
+          <div class="diff-icon">🎓</div>
+          <h4>Certificado reconhecido</h4>
+          <p>Certificado com validade profissional para usar em portfólio e currículos.</p>
+        </div>
+        <div class="diff-item reveal">
+          <div class="diff-icon">💬</div>
+          <h4>Comunidade viva</h4>
+          <p>Grupo exclusivo com alunos e o professor para tirar dúvidas e trocar experiências.</p>
         </div>
       </div>
-
-      <div class="modulo reveal">
-        <span class="modulo-num">03</span>
-        <div class="modulo-content">
-          <h3>Textura e cremosidade</h3>
-          <p>Cremoso, liso, sem bolhas — do jeito que o cliente fica viciado. Aprenda os macetes de mixagem, banho-maria e tempo de forno que ninguém conta.</p>
-          <div class="modulo-tags">
-            <span class="modulo-tag">8 aulas</span>
-            <span class="modulo-tag">Textura</span>
-            <span class="modulo-tag">Forno</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="modulo reveal">
-        <span class="modulo-num">04</span>
-        <div class="modulo-content">
-          <h3>+15 sabores exclusivos</h3>
-          <p>Chocolate, coco, maracujá, Nutella, pistache, doce de leite e muito mais. Cada receita testada centenas de vezes para garantir resultado perfeito.</p>
-          <div class="modulo-tags">
-            <span class="modulo-tag">15 receitas</span>
-            <span class="modulo-tag">Sabores</span>
-            <span class="modulo-tag">Variações</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="modulo reveal">
-        <span class="modulo-num">05</span>
-        <div class="modulo-content">
-          <h3>Vendas, precificação e marketing</h3>
-          <p>Como calcular o custo real, definir o preço certo e divulgar no WhatsApp e Instagram para lotar a agenda de encomendas toda semana.</p>
-          <div class="modulo-tags">
-            <span class="modulo-tag">10 aulas</span>
-            <span class="modulo-tag">Vendas</span>
-            <span class="modulo-tag">Redes Sociais</span>
-            <span class="modulo-tag">Precificação</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="modulo reveal">
-        <span class="modulo-num">06</span>
-        <div class="modulo-content">
-          <h3>Embalagem e apresentação</h3>
-          <p>Como montar um pudim nu copo com visual de produto premium, que justifica um preço mais alto e que o cliente fotografa e compartilha espontaneamente.</p>
-          <div class="modulo-tags">
-            <span class="modulo-tag">5 aulas</span>
-            <span class="modulo-tag">Embalagem</span>
-            <span class="modulo-tag">Visual</span>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- Ornamento divisor -->
-  <div class="divider-ornament">
-    <div class="line"></div>
-    <div class="gems"><span class="gem"></span><span class="gem"></span><span class="gem"></span></div>
-    <div class="line"></div>
-  </div>
+  <!-- ========== PROFESSOR ========== -->
+  <section class="professor" id="professor">
+    <div class="container">
+      <div class="prof-grid">
+        <div class="prof-visual reveal">
+          <div class="prof-avatar">
+            <div class="prof-initials">MC</div>
+          </div>
+          <div class="prof-credenciais">
+            <div class="cred-item">Q-Grader Certificado</div>
+            <div class="cred-item">SCA Licensed Trainer</div>
+            <div class="cred-item">+15 anos de experiência</div>
+          </div>
+        </div>
 
-  <!-- ==========================================
-       DEPOIMENTOS
-       ========================================== -->
-  <section id="depoimentos">
-    <div class="depo-inner">
-      <div class="section-head reveal">
-        <span class="label">Resultados reais</span>
-        <h2 class="display">O que nossos alunos <span class="accent">estão dizendo</span></h2>
-        <p>+800 alunos transformaram receita em renda. Veja as histórias reais.</p>
+        <div class="prof-text reveal">
+          <span class="section-label">Seu professor</span>
+          <h2 class="section-title">Marcos Carvalho</h2>
+          <p>
+            Barista profissional certificado pela SCA (Specialty Coffee Association),
+            Q-Grader e fundador de duas cafeterias premiadas em São Paulo.
+          </p>
+          <p>
+            Ao longo de 15 anos, Marcos treinou mais de 500 baristas e consultou
+            redes de cafeterias em todo o Brasil. Sua didática única combina
+            rigor técnico com linguagem acessível — o segredo do sucesso do curso.
+          </p>
+          <p>
+            "Acredito que café de qualidade não deveria ser privilégio de poucos.
+            Minha missão é levar esse conhecimento para o maior número de pessoas possível."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHECKOUT CARD ========== -->
+  <section class="checkout" id="checkout">
+    <div class="container">
+      <div class="checkout-wrap reveal">
+        <div class="checkout-left">
+          <span class="section-label light">Oferta especial</span>
+          <h2 class="checkout-title">Comece hoje mesmo.</h2>
+          <ul class="checkout-includes">
+            <li>✦ 40+ aulas em vídeo HD</li>
+            <li>✦ Acesso vitalício</li>
+            <li>✦ Certificado profissional</li>
+            <li>✦ PDFs e materiais de apoio</li>
+            <li>✦ Comunidade exclusiva</li>
+            <li>✦ 7 dias de garantia total</li>
+          </ul>
+        </div>
+
+        <div class="checkout-right">
+          <div class="price-old">De R$ 497,00</div>
+          <div class="price-main">
+            <span class="price-cur">R$</span>
+            <span class="price-val">197</span>
+            <span class="price-cents">,00</span>
+          </div>
+          <div class="price-pix">ou 12x de R$ 19,90 no cartão</div>
+
+          <a href="#" class="btn-checkout" id="btn-checkout">
+            Garantir acesso agora →
+          </a>
+
+          <div class="checkout-trust">
+            <span>🔒 Pagamento 100% seguro</span>
+            <span>↩ 7 dias de garantia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DEPOIMENTOS ========== -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Alunos reais</span>
+        <h2 class="section-title">O que dizem nossos alunos</h2>
+        <div class="stars-global">★★★★★ <span>4.9 de 5 — mais de 380 avaliações</span></div>
       </div>
 
       <div class="depo-grid">
 
-        <div class="depo-card featured reveal d1">
-          <div class="stars">★★★★★</div>
-          <p class="depo-text">"Antes eu tentava fazer pudim em casa e nunca dava certo. Comprei o curso na sexta, no domingo já tinha acertado na primeira tentativa. Na semana seguinte comecei a receber encomendas. Em um mês já recuperei o investimento três vezes. Esse curso mudou minha vida de verdade."</p>
+        <div class="depo-card reveal">
+          <div class="depo-stars">★★★★★</div>
+          <p>"Finalmente entendi por que meu espresso estava amargando. Em 2 semanas aplicando o método do Marcos, meu café ficou irreconhecível. Vale cada centavo."</p>
           <div class="depo-author">
-            <div class="depo-avatar">MF</div>
-            <div class="depo-info">
-              <p class="name">Maria Fernanda S.</p>
-              <p class="city">São Paulo, SP — vende 60 unidades/semana</p>
+            <div class="depo-avatar">LM</div>
+            <div>
+              <strong>Lucas Mendes</strong>
+              <span>Barista iniciante · São Paulo, SP</span>
             </div>
           </div>
         </div>
 
-        <div class="depo-card reveal d1">
-          <div class="stars">★★★★★</div>
-          <p class="depo-text">"Tentei quatro receitas na internet antes. Com esse curso, acertei já na primeira tentativa. A explicação do ponto da calda é ouro puro. Vale cada centavo."</p>
+        <div class="depo-card reveal">
+          <div class="depo-stars">★★★★★</div>
+          <p>"Abri meu pequeno café depois de fazer esse curso. A estrutura do conteúdo é incrível — do básico ao avançado, sem pular etapas. Recomendo demais."</p>
           <div class="depo-author">
-            <div class="depo-avatar">CP</div>
-            <div class="depo-info">
-              <p class="name">Carla Patrícia M.</p>
-              <p class="city">Belo Horizonte, MG</p>
+            <div class="depo-avatar">CA</div>
+            <div>
+              <strong>Camila Araujo</strong>
+              <span>Empreendedora · Belo Horizonte, MG</span>
             </div>
           </div>
         </div>
 
-        <div class="depo-card reveal d2">
-          <div class="stars">★★★★★</div>
-          <p class="depo-text">"Recuperei o investimento na primeira semana. Hoje faço 80 pudins por semana só com encomendas. O módulo de vendas é sensacional."</p>
+        <div class="depo-card reveal">
+          <div class="depo-stars">★★★★★</div>
+          <p>"Sou apaixonado por café há anos mas nunca tinha feito um curso sério. Esse mudou meu olhar completamente. O módulo de análise sensorial é de outro nível."</p>
           <div class="depo-author">
-            <div class="depo-avatar">RL</div>
-            <div class="depo-info">
-              <p class="name">Rafael Lopes</p>
-              <p class="city">Curitiba, PR</p>
+            <div class="depo-avatar">RF</div>
+            <div>
+              <strong>Rafael Fontes</strong>
+              <span>Entusiasta · Curitiba, PR</span>
             </div>
           </div>
         </div>
 
-        <div class="depo-card reveal d3">
-          <div class="stars">★★★★★</div>
-          <p class="depo-text">"Sou dona de casa, nunca pensei que fosse conseguir vender comida. Com o suporte do professor e os módulos bem explicados, hoje tenho renda própria."</p>
+        <div class="depo-card reveal">
+          <div class="depo-stars">★★★★★</div>
+          <p>"Fiz outros cursos de café online e nenhum chegou perto desse. A didática do Marcos é excepcional. Já indiquei para toda minha equipe da cafeteria."</p>
           <div class="depo-author">
-            <div class="depo-avatar">JS</div>
-            <div class="depo-info">
-              <p class="name">Juliana Santos</p>
-              <p class="city">Fortaleza, CE</p>
+            <div class="depo-avatar">PS</div>
+            <div>
+              <strong>Patricia Souza</strong>
+              <span>Proprietária de cafeteria · Rio de Janeiro, RJ</span>
             </div>
           </div>
         </div>
 
-        <div class="depo-card reveal d2">
-          <div class="stars">★★★★★</div>
-          <p class="depo-text">"O pudim de pistache virou o carro-chefe do meu cardápio. As clientes pedem sempre. Nunca imaginei que um único produto podia render tanto."</p>
+        <div class="depo-card reveal">
+          <div class="depo-stars">★★★★★</div>
+          <p>"As aulas de latte art me surpreenderam. Pensei que era impossível aprender online, mas as explicações são tão detalhadas que consegui meu primeiro rosetta em 3 dias!"</p>
           <div class="depo-author">
-            <div class="depo-avatar">AN</div>
-            <div class="depo-info">
-              <p class="name">Ana Neves</p>
-              <p class="city">Recife, PE</p>
+            <div class="depo-avatar">TO</div>
+            <div>
+              <strong>Thiago Oliveira</strong>
+              <span>Barista · Florianópolis, SC</span>
             </div>
           </div>
         </div>
 
-        <div class="depo-card reveal d3">
-          <div class="stars">★★★★★</div>
-          <p class="depo-text">"Comecei a vender pelo WhatsApp como o curso ensina. Em dois meses já tenho lista de espera. Nunca imaginei que seria tão rápido."</p>
+        <div class="depo-card reveal">
+          <div class="depo-stars">★★★★★</div>
+          <p>"O acesso vitalício é um diferencial enorme. Já voltei para rever módulos várias vezes e cada vez aprendo algo novo. Investimento que se paga muitas vezes."</p>
           <div class="depo-author">
-            <div class="depo-avatar">TM</div>
-            <div class="depo-info">
-              <p class="name">Tamara Moreira</p>
-              <p class="city">Salvador, BA</p>
+            <div class="depo-avatar">IM</div>
+            <div>
+              <strong>Isabela Martins</strong>
+              <span>Chef e barista · Salvador, BA</span>
             </div>
           </div>
         </div>
@@ -1183,144 +1423,73 @@
     </div>
   </section>
 
-  <!-- ==========================================
-       OFERTA
-       ========================================== -->
-  <section id="oferta">
-    <div class="oferta-wrap">
-      <div class="section-head reveal">
-        <span class="label">Acesso completo</span>
-        <h2 class="display">Tudo incluído,<br><span class="accent">uma única vez</span></h2>
-      </div>
-
-      <div class="oferta-box reveal">
-        <span class="oferta-badge">🔥 Oferta de lançamento</span>
-
-        <ul class="oferta-includes">
-          <li><span class="check">✓</span>+40 aulas em vídeo HD</li>
-          <li><span class="check">✓</span>+15 receitas exclusivas com PDF</li>
-          <li><span class="check">✓</span>Módulo completo de precificação e vendas</li>
-          <li><span class="check">✓</span>Módulo de embalagem e apresentação</li>
-          <li><span class="check">✓</span>Acesso vitalício + todas as atualizações</li>
-          <li><span class="check">✓</span>Grupo exclusivo de alunos</li>
-          <li><span class="check">✓</span>Suporte direto com o professor</li>
-        </ul>
-
-        <div class="price-block">
-          <span class="price-de">De R$ 297</span>
-          <span class="price-por">R$ 97</span>
-          <span class="price-parcel">ou 12× de R$ 9,56 no cartão</span>
-        </div>
-
-        <a href="https://seulink.com/checkout" class="btn btn-primary btn-lg btn-full btn-pulse" target="_blank">
-          🍮 Garantir meu acesso agora
-        </a>
-      </div>
-
-      <p style="font-size:0.82rem;color:var(--text-soft);margin-top:16px;">
-        🔒 Pagamento seguro via cartão, boleto ou PIX. Acesso liberado imediatamente.
-      </p>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       GARANTIA
-       ========================================== -->
-  <section id="garantia">
-    <div class="garantia-box reveal">
-      <div class="garantia-seal">
-        <span class="days">7</span>
-        <span class="word">dias de</span>
-        <span class="word">garantia</span>
-      </div>
-      <div class="garantia-text">
-        <h3>Risco zero para você</h3>
-        <p>Se por qualquer motivo você não ficar satisfeito com o curso nos primeiros 7 dias após a compra, é só enviar um e-mail e devolvemos 100% do valor pago. Sem perguntas, sem burocracia, sem complicação. Você não tem nada a perder — e tudo a ganhar.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       FAQ
-       ========================================== -->
-  <section id="faq">
-    <div class="faq-inner">
-      <div class="section-head reveal">
-        <span class="label">Dúvidas comuns</span>
-        <h2 class="display">Perguntas <span class="accent">frequentes</span></h2>
+  <!-- ========== FAQ ========== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Dúvidas</span>
+        <h2 class="section-title">Perguntas frequentes</h2>
       </div>
 
       <div class="faq-list">
 
-        <div class="faq-item">
-          <button class="faq-btn">
-            Preciso ter experiência em confeitaria para fazer o curso?
-            <span class="faq-icon">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Preciso ter experiência prévia com café?</span>
+            <div class="faq-icon">+</div>
           </button>
-          <div class="faq-body">
-            <p>Não! O curso foi criado para quem está começando do zero. Você não precisa de nenhum conhecimento anterior. Começamos do básico — ingredientes, equipamentos, higiene — e evoluímos até as técnicas avançadas. Qualquer pessoa consegue seguir o método.</p>
+          <div class="faq-answer">
+            <p>Não! O curso foi estruturado do zero, para quem está começando agora. Porém, mesmo baristas experientes encontrarão valor no conteúdo avançado de extração e análise sensorial.</p>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-btn">
-            Por quanto tempo terei acesso ao curso?
-            <span class="faq-icon">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Como funciona o acesso ao curso?</span>
+            <div class="faq-icon">+</div>
           </button>
-          <div class="faq-body">
-            <p>Para sempre. Acesso vitalício, sem data de expiração. Além disso, todas as atualizações e novos conteúdos que adicionarmos no futuro estarão disponíveis para você sem nenhum custo adicional.</p>
+          <div class="faq-answer">
+            <p>Após a confirmação do pagamento (geralmente em até 5 minutos no PIX), você recebe um e-mail com seus dados de acesso à plataforma. O acesso é vitalício — sem mensalidade.</p>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-btn">
-            Como funciona a garantia de 7 dias?
-            <span class="faq-icon">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>Preciso de equipamentos especiais para fazer o curso?</span>
+            <div class="faq-icon">+</div>
           </button>
-          <div class="faq-body">
-            <p>Simples: se em até 7 dias após a compra você não estiver satisfeito com o curso por qualquer motivo, basta enviar um e-mail para o suporte e devolvemos 100% do valor. Não pedimos justificativa nem colocamos obstáculos. É sua palavra, e ponto final.</p>
+          <div class="faq-answer">
+            <p>Para acompanhar as aulas, basta ter um dispositivo com internet. Para praticar, indicamos começar com métodos manuais simples (como o coador de papel), que são muito acessíveis. Equipamentos mais elaborados são apresentados ao longo do curso.</p>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-btn">
-            Quais são as formas de pagamento disponíveis?
-            <span class="faq-icon">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>O certificado tem validade profissional?</span>
+            <div class="faq-icon">+</div>
           </button>
-          <div class="faq-body">
-            <p>Você pode pagar com cartão de crédito (em até 12× sem juros), boleto bancário ou PIX. O acesso ao curso é liberado imediatamente após a confirmação do pagamento — inclusive no boleto, após a compensação.</p>
+          <div class="faq-answer">
+            <p>Sim. O certificado do curso Mestria em Café é reconhecido no setor de cafés especiais e pode ser utilizado em portfólio, currículo e processos seletivos para baristas e cafeterias.</p>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-btn">
-            Consigo mesmo realmente faturar com pudim nu copo?
-            <span class="faq-icon">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>E se eu não gostar? Tem garantia?</span>
+            <div class="faq-icon">+</div>
           </button>
-          <div class="faq-body">
-            <p>Sim! Temos mais de 800 alunos com resultados comprovados. Muitos começaram do zero e hoje vendem de 50 a 200 unidades por semana, com clientes fixos. O pudim nu copo é um produto de alto giro, baixo custo de produção e alta margem de lucro — a combinação perfeita para um negócio lucrativo.</p>
+          <div class="faq-answer">
+            <p>Com certeza. Oferecemos 7 dias de garantia total e incondicional. Se por qualquer motivo você não ficar satisfeito, basta enviar um e-mail e devolvemos 100% do seu investimento — sem perguntas.</p>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-btn">
-            Preciso de equipamentos caros ou espaço grande?
-            <span class="faq-icon">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false">
+            <span>As aulas ficam disponíveis por quanto tempo?</span>
+            <div class="faq-icon">+</div>
           </button>
-          <div class="faq-body">
-            <p>Não! Você pode começar com sua cozinha de casa, forno convencional e utensílios simples. O curso ensina exatamente o que você precisa para começar com o menor investimento possível e escalar conforme as vendas crescem.</p>
+          <div class="faq-answer">
+            <p>O acesso é vitalício. Você pode assistir, rever e acessar os materiais para sempre, incluindo todas as atualizações futuras que forem feitas no curso.</p>
           </div>
         </div>
 
@@ -1328,203 +1497,312 @@
     </div>
   </section>
 
-  <!-- ==========================================
-       CTA FINAL
-       ========================================== -->
-  <section id="cta-final">
-    <div class="cta-final-inner">
-      <span class="label reveal">Última chance</span>
-      <h2 class="display reveal">
-        Sua renda começa<br><span class="accent">com uma decisão</span>
-      </h2>
-      <p class="reveal">Mais de 800 pessoas já escolheram aprender o método certo. A diferença entre continuar como está e ter uma renda real é essa página — e a decisão que você toma agora.</p>
-      <div class="reveal">
-        <a href="https://seulink.com/checkout" class="btn btn-primary btn-lg btn-pulse" target="_blank" style="font-size:1.1rem;padding:22px 48px;">
-          🍮 Garantir acesso por R$ 97
-        </a>
-        <p style="margin-top:16px;font-size:0.82rem;color:var(--text-soft);">
-          Garantia incondicional de 7 dias · Acesso imediato · Pagamento seguro
-        </p>
+  <!-- ========== CTA FINAL ========== -->
+  <section class="cta-final">
+    <div class="container">
+      <div class="cta-final-inner reveal">
+        <h2>Sua melhor xícara<br /><em>começa aqui.</em></h2>
+        <p>Junte-se a mais de 1.200 alunos que transformaram sua relação com o café.</p>
+        <a href="#checkout" class="btn-primary large">Quero me inscrever agora →</a>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
-  <footer>
-    <strong style="font-family:'Syne',sans-serif;font-size:1rem;color:var(--cream);">
-      Pudim <span style="color:var(--caramel);">Nu Copo</span>
-    </strong>
-    <p>© 2025 Todos os direitos reservados.</p>
-    <p>
-      <a href="mailto:suporte@pudimnucopo.com.br">suporte@pudimnucopo.com.br</a>
-      &nbsp;·&nbsp;
-      <a href="#">Política de Privacidade</a>
-      &nbsp;·&nbsp;
-      <a href="#">Termos de Uso</a>
-    </p>
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">☕ <span>Mestria</span></div>
+          <p>O curso profissional de café especialidade mais completo do Brasil.</p>
+        </div>
+
+        <div class="footer-links">
+          <h5>Navegação</h5>
+          <a href="#sobre">Sobre o curso</a>
+          <a href="#aprenda">Conteúdo</a>
+          <a href="#professor">Professor</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="footer-contact">
+          <h5>Contato</h5>
+          <p>📧 contato@mestriaemcafe.com.br</p>
+          <p>📱 (11) 99999-0000</p>
+          <p>Seg–Sex · 9h às 18h</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Mestria em Café. Todos os direitos reservados.</p>
+        <div class="footer-legal">
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <!-- ==========================================
-       STICKY CTA (MOBILE)
-       ========================================== -->
-  <div id="sticky-cta">
-    <a href="https://seulink.com/checkout" target="_blank">
-      🍮 Garantir acesso
-      <span class="sticky-price">· R$ 97</span>
+  <!-- ========== STICKY BUY BUTTON (MOBILE) ========== -->
+  <div class="sticky-cta" id="sticky-cta">
+    <a href="#checkout" class="sticky-btn">
+      ☕ Garantir minha vaga — R$ 197
     </a>
   </div>
 
-
-  <!-- ==========================================
-       JAVASCRIPT
-       ========================================== -->
   <script>
+    /* =============================================================
+   MESTRIA EM CAFÉ — script.js
+   Features:
+     - Hamburger menu (slide from top)
+     - Navbar scroll state
+     - Scroll reveal animations (IntersectionObserver)
+     - FAQ accordion
+     - Sticky CTA (mobile) — show after hero
+     - Smooth scroll para âncoras
+     - Botão de checkout pulse on scroll
+   ============================================================= */
 
-    /* -------------------------------------------
-       1. COUNTDOWN TIMER — 30 minutos de urgência
-       ------------------------------------------- */
-    (function initCountdown() {
-      const KEY = 'pudim_end';
-      let end = parseInt(localStorage.getItem(KEY));
-      // Cria ou reinicia timer se expirou
-      if (!end || Date.now() > end) {
-        end = Date.now() + 30 * 60 * 1000;
-        localStorage.setItem(KEY, end);
+/* ─── Utility: selectors ────────────────────────────────────── */
+const qs  = (sel, ctx = document) => ctx.querySelector(sel);
+const qsa = (sel, ctx = document) => ctx.querySelectorAll(sel);
+
+/* ─── DOM refs ──────────────────────────────────────────────── */
+const hamburger = qs('#hamburger');
+const navMenu   = qs('#nav-menu');
+const navbar    = qs('#navbar');
+const stickyCta = qs('#sticky-cta');
+const hero      = qs('#hero');
+const btnCheckout = qs('#btn-checkout');
+
+/* =============================================================
+   1. HAMBURGER MENU
+   ============================================================= */
+hamburger.addEventListener('click', () => {
+  const isOpen = navMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  // Travar scroll do body enquanto menu aberto
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+// Fechar menu ao clicar em qualquer link
+qsa('.nav-link, .nav-cta', navMenu).forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+// Fechar ao clicar fora
+document.addEventListener('click', (e) => {
+  if (navMenu.classList.contains('open') &&
+      !navMenu.contains(e.target) &&
+      !hamburger.contains(e.target)) {
+    closeMenu();
+  }
+});
+
+function closeMenu() {
+  navMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', false);
+  document.body.style.overflow = '';
+}
+
+/* =============================================================
+   2. NAVBAR — adiciona sombra ao rolar
+   ============================================================= */
+const onScroll = () => {
+  // Navbar scroll state
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+
+  // Sticky CTA — exibe após o hero sair da tela
+  if (hero) {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    stickyCta.classList.toggle('visible', heroBottom < 0);
+  }
+
+  // Pulse no botão de checkout quando aparece na viewport
+  if (btnCheckout) {
+    const rect = btnCheckout.getBoundingClientRect();
+    const inView = rect.top < window.innerHeight && rect.bottom > 0;
+    btnCheckout.classList.toggle('pulse', inView);
+  }
+};
+
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll(); // chamada inicial
+
+/* =============================================================
+   3. SCROLL REVEAL — IntersectionObserver
+   ============================================================= */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        // Deixar de observar após revelar (performance)
+        revealObserver.unobserve(entry.target);
       }
-      const el = document.getElementById('countdown');
+    });
+  },
+  {
+    threshold: 0.12,      // dispara quando 12% do elemento fica visível
+    rootMargin: '0px 0px -40px 0px'
+  }
+);
 
-      function tick() {
-        const rem = Math.max(0, end - Date.now());
-        if (rem === 0) {
-          // Reinicia ao zerar
-          end = Date.now() + 30 * 60 * 1000;
-          localStorage.setItem(KEY, end);
-        }
-        const m = Math.floor(rem / 60000);
-        const s = Math.floor((rem % 60000) / 1000);
-        el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+qsa('.reveal').forEach(el => revealObserver.observe(el));
+
+/* =============================================================
+   4. FAQ ACCORDION
+   ============================================================= */
+const faqItems = qsa('.faq-item');
+
+faqItems.forEach(item => {
+  const btn    = qs('.faq-question', item);
+  const answer = qs('.faq-answer',   item);
+
+  btn.addEventListener('click', () => {
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+    // Fechar todos os outros itens (comportamento "apenas um aberto por vez")
+    faqItems.forEach(other => {
+      if (other !== item) {
+        qs('.faq-question', other).setAttribute('aria-expanded', 'false');
+        qs('.faq-answer',   other).classList.remove('open');
       }
-      tick();
-      setInterval(tick, 1000);
-    })();
+    });
 
+    // Alternar o item atual
+    btn.setAttribute('aria-expanded', String(!isExpanded));
+    answer.classList.toggle('open', !isExpanded);
+  });
+});
 
-    /* -------------------------------------------
-       2. NAV — sombra ao rolar
-       ------------------------------------------- */
-    (function initNav() {
-      const nav = document.getElementById('nav');
-      window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 20);
-      }, { passive: true });
-    })();
+/* =============================================================
+   5. SMOOTH SCROLL — âncoras com offset do navbar
+   ============================================================= */
+const NAVBAR_HEIGHT = 64; // px — deve bater com a altura definida no CSS
 
+qsa('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    const href = anchor.getAttribute('href');
+    if (href === '#') return; // home link, sem ação especial
 
-    /* -------------------------------------------
-       3. REVEAL ON SCROLL — Intersection Observer
-       ------------------------------------------- */
-    (function initReveal() {
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            obs.unobserve(e.target); // anima só uma vez
-          }
-        });
-      }, { threshold: 0.1 });
+    const target = qs(href);
+    if (!target) return;
 
-      document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
-        .forEach(el => obs.observe(el));
-    })();
+    e.preventDefault();
 
+    const top = target.getBoundingClientRect().top + window.scrollY - NAVBAR_HEIGHT;
+    window.scrollTo({ top, behavior: 'smooth' });
 
-    /* -------------------------------------------
-       4. STICKY CTA — aparece após sair do hero
-       ------------------------------------------- */
-    (function initSticky() {
-      const cta  = document.getElementById('sticky-cta');
-      const hero = document.getElementById('hero');
-      if (!cta || !hero) return;
+    // Fechar menu mobile se estiver aberto
+    closeMenu();
+  });
+});
 
-      const obs = new IntersectionObserver(([entry]) => {
-        cta.classList.toggle('show', !entry.isIntersecting);
-      }, { threshold: 0 });
-      obs.observe(hero);
-    })();
+/* =============================================================
+   6. PULSE NO BOTÃO DE CHECKOUT (CSS + JS toggle)
+   Adiciona animação CSS via classe quando o card entra na tela
+   ============================================================= */
 
+// Injeta keyframe de pulse via JS para não poluir o CSS principal
+const pulseStyle = document.createElement('style');
+pulseStyle.textContent = `
+  @keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(201,145,58,0.35); }
+    50%       { box-shadow: 0 8px 40px rgba(201,145,58,0.65); }
+  }
+  .btn-checkout.pulse {
+    animation: ctaPulse 2s ease-in-out infinite;
+  }
+`;
+document.head.appendChild(pulseStyle);
 
-    /* -------------------------------------------
-       5. FAQ ACCORDION
-       ------------------------------------------- */
-    (function initFAQ() {
-      document.querySelectorAll('.faq-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item  = btn.closest('.faq-item');
-          const body  = item.querySelector('.faq-body');
-          const isOpen = item.classList.contains('open');
+/* =============================================================
+   7. MICROINTERAÇÕES: ripple no clique dos botões primários
+   ============================================================= */
+function createRipple(e) {
+  const btn    = e.currentTarget;
+  const circle = document.createElement('span');
+  const diam   = Math.max(btn.clientWidth, btn.clientHeight);
+  const radius = diam / 2;
 
-          // Fecha todos primeiro
-          document.querySelectorAll('.faq-item').forEach(i => {
-            i.classList.remove('open');
-            i.querySelector('.faq-body').style.maxHeight = '0';
-          });
+  const rect = btn.getBoundingClientRect();
+  circle.style.cssText = `
+    position: absolute;
+    width:  ${diam}px;
+    height: ${diam}px;
+    left:   ${e.clientX - rect.left - radius}px;
+    top:    ${e.clientY - rect.top  - radius}px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleAnim 0.55s linear;
+    pointer-events: none;
+  `;
 
-          // Abre o clicado se estava fechado
-          if (!isOpen) {
-            item.classList.add('open');
-            body.style.maxHeight = body.scrollHeight + 'px';
-          }
-        });
-      });
-    })();
+  // Precisa de position relative no botão
+  btn.style.position = 'relative';
+  btn.style.overflow = 'hidden';
+  btn.appendChild(circle);
 
+  circle.addEventListener('animationend', () => circle.remove());
+}
 
-    /* -------------------------------------------
-       6. SMOOTH SCROLL para âncoras internas
-       ------------------------------------------- */
-    (function initScroll() {
-      document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', e => {
-          const target = document.querySelector(link.getAttribute('href'));
-          if (!target) return;
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
-    })();
+const rippleCSS = document.createElement('style');
+rippleCSS.textContent = `
+  @keyframes rippleAnim {
+    to { transform: scale(2.8); opacity: 0; }
+  }
+`;
+document.head.appendChild(rippleCSS);
 
+qsa('.btn-primary, .btn-checkout, .sticky-btn').forEach(btn => {
+  btn.addEventListener('click', createRipple);
+});
 
-    /* -------------------------------------------
-       7. MICROINTERAÇÃO — ripple nos botões
-       ------------------------------------------- */
-    (function initRipple() {
-      // Injeta CSS do ripple uma vez
-      const style = document.createElement('style');
-      style.textContent = `@keyframes ripple{to{transform:scale(4);opacity:0}}`;
-      document.head.appendChild(style);
+/* =============================================================
+   8. CONTAGEM ANIMADA — números no hero trust bar
+   ============================================================= */
+function animateCounter(el, target, suffix = '') {
+  const duration = 1800;
+  const start    = performance.now();
 
-      document.querySelectorAll('.btn').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-          const r = document.createElement('span');
-          const rect = this.getBoundingClientRect();
-          r.style.cssText = `
-            position:absolute;border-radius:50%;
-            background:rgba(255,255,255,0.25);
-            width:60px;height:60px;
-            left:${e.clientX - rect.left - 30}px;
-            top:${e.clientY - rect.top - 30}px;
-            animation:ripple 0.5s linear;
-            pointer-events:none;
-          `;
-          this.appendChild(r);
-          r.addEventListener('animationend', () => r.remove());
-        });
-      });
-    })();
+  const tick = (now) => {
+    const elapsed  = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // ease-out
+    const value = Math.floor(progress * target);
+    el.textContent = (value === target ? target : '+' + value) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  };
 
+  requestAnimationFrame(tick);
+}
+
+// Observar a trust bar para disparar contagem
+const trustItems = qsa('.trust-item strong');
+const trustObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el   = entry.target;
+      const text = el.textContent;
+
+      if (text.includes('1.200')) animateCounter(el, 1200, '');
+      trustObserver.unobserve(el);
+    });
+  },
+  { threshold: 0.5 }
+);
+
+trustItems.forEach(el => trustObserver.observe(el));
+
+/* =============================================================
+   Fim do script
+   ============================================================= */
   </script>
-
 </body>
 </html>
